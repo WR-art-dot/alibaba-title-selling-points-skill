@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>阿里巴巴国际站标题与商品卖点 · AI Skill</title>
+<meta name="description" content="面向 Alibaba.com 卖家的 AI 技能包：输入产品资料，输出 110-120 字符英文标题矩阵与 1900-2000 字符五段式英文卖点。">
+<style>
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:#fbfaf7;color:#16150f;
+    font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:900px;margin:0 auto;padding:0 28px}
+  .mono{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+
+  .hero{padding:70px 0 40px;border-bottom:1px solid #e6e4dd}
+  .tag{display:inline-block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#c2410c;background:#fdf0e7;padding:5px 10px;border-radius:999px;font-weight:600}
+  h1{font-size:38px;line-height:1.25;margin:18px 0 14px;letter-spacing:-.02em;font-weight:700}
+  .lead{font-size:16px;color:#4a4942;max-width:660px;margin:0 0 26px}
+  .actions{display:flex;gap:10px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:9px 16px;border-radius:8px;border:1px solid #ddd9cf;background:#fff;color:#16150f;text-decoration:none;font-size:13.5px;font-weight:500;transition:.15s;cursor:pointer;font-family:inherit}
+  .btn:hover{border-color:#c2bdb0;background:#fdfcfa}
+  .btn.primary{background:#16150f;border-color:#16150f;color:#fff}
+  .btn.primary:hover{background:#2a2820}
+  .btn.small{padding:5px 11px;font-size:12.5px}
+
+  .specs{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#e6e4dd;border:1px solid #e6e4dd;border-radius:12px;overflow:hidden;margin:36px 0}
+  .spec{background:#fff;padding:20px 18px}
+  .num{display:block;font-size:25px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .lbl{display:block;font-size:12.5px;color:#6b6a63;margin-top:4px;line-height:1.5}
+
+  .install{background:#fff;border:1px solid #e6e4dd;border-radius:12px;padding:22px 24px;margin:0 0 44px}
+  .install-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+  .install h2{font-size:15px;margin:0;font-weight:600}
+  .cmd{background:#f5f4ef;border:1px solid #e9e7e0;border-radius:8px;padding:14px 16px;overflow-x:auto;margin:0 0 12px}
+  .cmd code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12.5px;color:#2f2e27;white-space:pre;line-height:1.75}
+  .hint{font-size:13px;color:#6b6a63;margin:0}
+  .hint code{background:#f2f0ea;padding:1px 5px;border-radius:4px;font-size:12.5px}
+
+  .doc{padding-bottom:20px}
+  .doc h1{font-size:24px;margin:0 0 .8em;letter-spacing:-.01em}
+  .doc h2{font-size:20px;margin:2.2em 0 .7em;padding-top:.7em;border-top:1px solid #e9e7e0}
+  .doc h3{font-size:16px;margin:1.8em 0 .5em}
+  .doc p{margin:.7em 0}
+  .doc ul,.doc ol{margin:.6em 0;padding-left:1.5em}
+  .doc li{margin:.25em 0}
+  .doc code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.88em;background:#f2f0ea;padding:1px 5px;border-radius:4px}
+  .doc pre{background:#f7f6f1;border:1px solid #e9e7e0;border-radius:8px;padding:14px 16px;overflow-x:auto;margin:.9em 0}
+  .doc pre code{background:none;padding:0;font-size:12.5px;line-height:1.7}
+  .doc table{width:100%;border-collapse:collapse;margin:1em 0;font-size:13.5px}
+  .doc th,.doc td{border:1px solid #e6e4dd;padding:8px 11px;text-align:left;vertical-align:top}
+  .doc th{background:#f7f6f1;font-weight:600;font-size:12.5px}
+  .doc ul.check{list-style:none;padding-left:.1em}
+  .doc ul.check li{display:flex;gap:8px;align-items:flex-start}
+  .doc input[type=checkbox]{margin-top:6px;flex:none}
+  .doc strong{font-weight:650}
+  .loading{color:#8a887e;font-size:13.5px}
+  .err{border:1px solid #f0d5c4;background:#fdf7f2;border-radius:8px;padding:14px 16px;font-size:13.5px;color:#7a4a2c}
+
+  footer{display:flex;justify-content:space-between;gap:16px;border-top:1px solid #e6e4dd;padding:22px 0 48px;font-size:12.5px;color:#8a887e}
+  footer a{color:#8a887e}
+
+  @media(max-width:640px){
+    h1{font-size:29px}
+    .specs{grid-template-columns:1fr}
+    .hero{padding:48px 0 32px}
+    .wrap{padding:0 20px}
+    .install{padding:18px}
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="tag">AI Skill · Alibaba.com</span>
+    <h1>阿里巴巴国际站<br>标题与商品卖点</h1>
+    <p class="lead">输入产品资料，输出可直接上架的英文标题矩阵与五段式英文卖点。标题 110–120 字符、Title Case、正文无标点；卖点 1900–2000 字符、恰好五段、段落标题固定。字符数强制用工具实测，不靠目测。</p>
+    <div class="actions">
+      <a class="btn primary" href="#doc">阅读全文</a>
+      <a class="btn" href="https://github.com/WR-art-dot/alibaba-title-selling-points-skill">GitHub 仓库</a>
+      <a class="btn" href="./alibaba-title-selling-points-generator/SKILL.md" download>下载 SKILL.md</a>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="specs">
+    <div class="spec"><span class="num">8–15</span><span class="lbl">条标题，按五类搜索意图轮换</span></div>
+    <div class="spec"><span class="num">110–120</span><span class="lbl">标题字符，含空格，末尾标实测值</span></div>
+    <div class="spec"><span class="num">1900–2000</span><span class="lbl">卖点字符，五段固定标题</span></div>
+  </div>
+
+  <div class="install">
+    <div class="install-head">
+      <h2>安装到本地（Windows PowerShell）</h2>
+      <button class="btn small" id="copyBtn">复制命令</button>
+    </div>
+    <pre class="cmd"><code id="cmd">git clone https://github.com/WR-art-dot/alibaba-title-selling-points-skill.git
+Copy-Item -Recurse .\alibaba-title-selling-points-skill\alibaba-title-selling-points-generator "$env:USERPROFILE\.workbuddy\skills\"</code></pre>
+    <p class="hint">目录放进 <code>~/.workbuddy/skills/</code> 后重启客户端即可被识别。不装也能用：把 SKILL.md 全文贴进对话，规则同样生效。</p>
+  </div>
+
+  <main id="doc" class="doc">
+    <p class="loading">正在载入 SKILL.md…</p>
+  </main>
+
+  <footer>
+    <span>MIT License · 可自由使用与修改</span>
+    <span><a href="https://github.com/WR-art-dot/alibaba-title-selling-points-skill">WR-art-dot</a></span>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  var doc = document.getElementById('doc');
+
+  function esc(s){
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  function inline(s){
+    return esc(s)
+      .replace(/`([^`]+)`/g, function(_,c){ return '<code>' + c + '</code>'; })
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  }
+
+  function render(md){
+    md = md.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '');
+    var lines = md.split(/\r?\n/);
+    var out = [], code = [], inCode = false, list = null, table = [];
+
+    function flushList(){ if(list){ out.push('</' + list + '>'); list = null; } }
+    function flushTable(){
+      if(!table.length) return;
+      var rows = table.map(function(r){ return r.split('|').slice(1,-1).map(function(c){ return c.trim(); }); });
+      var head = rows[0] || [], body = rows.slice(2);
+      var h = '<table><thead><tr>';
+      head.forEach(function(c){ h += '<th>' + inline(c) + '</th>'; });
+      h += '</tr></thead><tbody>';
+      body.forEach(function(r){
+        h += '<tr>';
+        r.forEach(function(c){ h += '<td>' + inline(c) + '</td>'; });
+        h += '</tr>';
+      });
+      out.push(h + '</tbody></table>');
+      table = [];
+    }
+
+    for(var i = 0; i < lines.length; i++){
+      var L = lines[i], m;
+
+      if(L.indexOf('```') === 0){
+        if(inCode){
+          out.push('<pre><code>' + esc(code.join('\n')) + '</code></pre>');
+          code = []; inCode = false;
+        } else {
+          flushList(); flushTable(); inCode = true;
+        }
+        continue;
+      }
+      if(inCode){ code.push(L); continue; }
+
+      if(/^\|/.test(L)){ table.push(L); continue; }
+      flushTable();
+
+      if(/^\s*$/.test(L)){ flushList(); continue; }
+
+      m = L.match(/^(#{1,4})\s+(.*)$/);
+      if(m){
+        flushList();
+        out.push('<h' + m[1].length + '>' + inline(m[2]) + '</h' + m[1].length + '>');
+        continue;
+      }
+
+      m = L.match(/^\s*-\s+\[( |x|X)\]\s+(.*)$/);
+      if(m){
+        if(list !== 'check'){ flushList(); out.push('<ul class="check">'); list = 'check'; }
+        var on = (m[1].toLowerCase() === 'x') ? ' checked' : '';
+        out.push('<li><input type="checkbox" disabled' + on + '><span>' + inline(m[2]) + '</span></li>');
+        continue;
+      }
+
+      m = L.match(/^\s*[-*]\s+(.*)$/);
+      if(m){
+        if(list !== 'ul'){ flushList(); out.push('<ul>'); list = 'ul'; }
+        out.push('<li>' + inline(m[1]) + '</li>');
+        continue;
+      }
+
+      m = L.match(/^\s*\d+\.\s+(.*)$/);
+      if(m){
+        if(list !== 'ol'){ flushList(); out.push('<ol>'); list = 'ol'; }
+        out.push('<li>' + inline(m[1]) + '</li>');
+        continue;
+      }
+
+      flushList();
+      out.push('<p>' + inline(L) + '</p>');
+    }
+
+    if(inCode && code.length) out.push('<pre><code>' + esc(code.join('\n')) + '</code></pre>');
+    flushList(); flushTable();
+    return out.join('\n');
+  }
+
+  fetch('./alibaba-title-selling-points-generator/SKILL.md', {cache:'no-store'})
+    .then(function(r){
+      if(!r.ok) throw new Error('HTTP ' + r.status);
+      return r.text();
+    })
+    .then(function(txt){
+      doc.innerHTML = render(txt);
+    })
+    .catch(function(){
+      doc.innerHTML = '<div class="err">无法自动读取 SKILL.md（本地直接打开网页时浏览器会拦截文件读取）。请访问 <a href="https://github.com/WR-art-dot/alibaba-title-selling-points-skill/blob/main/alibaba-title-selling-points-generator/SKILL.md">GitHub 上的 SKILL.md</a>，或用上方按钮下载。</div>';
+    });
+
+  var btn = document.getElementById('copyBtn');
+  btn.addEventListener('click', function(){
+    var text = document.getElementById('cmd').textContent;
+    function done(){
+      btn.textContent = '已复制';
+      setTimeout(function(){ btn.textContent = '复制命令'; }, 1800);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else {
+      fallback();
+    }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand('copy'); done(); }catch(e){ btn.textContent = '请手动复制'; }
+      document.body.removeChild(ta);
+    }
+  });
+})();
+</script>
+</body>
+</html>
